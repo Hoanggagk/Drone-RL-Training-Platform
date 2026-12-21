@@ -1,16 +1,22 @@
 # Danh mục Codex Skills
 
-> Cập nhật: 06/11/2026. Danh mục này mô tả các skill hiện có trong môi trường Codex, không phải các module của dự án Drone RL.
+> Cập nhật ngày 21/12/2026. Danh mục ghi nhận các skill của repository, hồ sơ người dùng và plugin trong môi trường Codex.
 
 ## Cách sử dụng
 
-Codex tự chọn skill dựa trên tên và mô tả của skill khi yêu cầu phù hợp. Khi muốn chỉ định rõ, hãy yêu cầu: `Dùng skill <tên-skill> để ...`.
+Codex có thể tự chọn skill phù hợp với yêu cầu. Để gọi trực tiếp, gõ `$` trong ô chat rồi chọn tên trong danh sách, ví dụ `$speckit-plan` hoặc `$systematic-debugging`. Trong Codex CLI, dùng `/skills` để xem danh sách của phiên hiện tại.
 
-Mỗi skill là một quy trình hướng dẫn chuyên biệt được định nghĩa trong `SKILL.md`; một số skill còn có script, tài liệu tham khảo, template hoặc công cụ kết nối đi kèm.
+Mỗi skill có phần hướng dẫn trong `SKILL.md`. Một số skill đi kèm script, tài liệu tham khảo, template hoặc công cụ kết nối.
 
-## 1. Spec Kit của repository
+## 1. Spec Kit
 
-Các skill dưới đây nằm trong `.agents/skills/`, dành riêng cho quy trình phát triển theo đặc tả của repository này và yêu cầu cấu trúc dự án `.specify/`.
+Repository này chứa 9 skill trong `.agents/skills/`. Bộ skill cũng đã được cài ở cấp người dùng tại `~/.agents/skills/speckit/` để gọi từ các dự án khác. Nếu Codex hiện hai mục cùng tên, chọn mục thuộc repository hiện tại để dùng đúng phiên bản của dự án.
+
+Các workflow cần script, template và trạng thái trong `.specify/` của dự án đang làm việc. Với một dự án chưa khởi tạo Spec Kit, có thể chạy lệnh sau tại thư mục gốc nếu dùng Codex với PowerShell.
+
+```powershell
+specify init --here --integration codex --script ps
+```
 
 | Skill | Mục đích sử dụng | Dùng khi |
 |---|---|---|
@@ -24,7 +30,7 @@ Các skill dưới đây nằm trong `.agents/skills/`, dành riêng cho quy tr�
 | `speckit-implement` | Thực thi kế hoạch bằng cách xử lý các task trong `tasks.md`. | Các artifact đã sẵn sàng và cần bắt đầu hoặc tiếp tục triển khai. |
 | `speckit-converge` | Đối chiếu codebase với spec, plan và tasks, rồi bổ sung phần việc còn thiếu vào `tasks.md`. | Sau một vòng triển khai, cần xác định và lập task cho các hạng mục chưa hoàn tất. |
 
-Luồng thường dùng: `speckit-constitution` → `speckit-specify` → `speckit-clarify` → `speckit-plan` → `speckit-tasks` → `speckit-analyze` → `speckit-implement` → `speckit-converge`. `speckit-checklist` có thể được dùng tại điểm cần kiểm tra chất lượng yêu cầu.
+Luồng thường dùng đi từ `speckit-constitution` → `speckit-specify` → `speckit-clarify` → `speckit-plan` → `speckit-tasks` → `speckit-analyze` → `speckit-implement` → `speckit-converge`. Dùng `speckit-checklist` ở bước cần kiểm tra chất lượng yêu cầu.
 
 ## 2. Codex, skill và plugin
 
@@ -56,6 +62,7 @@ Luồng thường dùng: `speckit-constitution` → `speckit-specify` → `speck
 |---|---|---|
 | `imagegen` | Tạo hoặc chỉnh sửa ảnh raster bằng AI. | Cần illustration, mockup, texture, sprite, ảnh minh họa hoặc cutout nền trong suốt. |
 | `drawio-reconstruction` | Chuyển ảnh/sơ đồ tham chiếu thành file Draw.io có thể chỉnh sửa. | Cần tái dựng architecture diagram, research figure, slide hoặc UI screenshot thành `.drawio`. |
+| `drawio:drawio` | Tạo sơ đồ Draw.io có thể chỉnh sửa từ Mermaid hoặc XML và xuất PNG, SVG hoặc PDF. | Cần vẽ mới sơ đồ kiến trúc, luồng, ERD, sequence diagram hoặc wireframe. |
 | `figure-designer` | Tư vấn bố cục, loại biểu đồ, nhãn và kiểm soát chất lượng figure khoa học. | Thiết kế Figure 1, methodology overview hoặc biểu đồ kết quả thí nghiệm. |
 
 ## 5. Website
@@ -82,6 +89,56 @@ Hai skill này thường được dùng cùng nhau khi thay đổi database tron
 | `work-pets:pets` | Liệt kê, xem, chọn, tải xuống hoặc xóa pet hiện có. | Quản lý thư viện ChatGPT Pets. |
 | `work-pets:update-pet` | Sửa tên, mô tả, sprite sheet hoặc trạng thái của pet tùy chỉnh. | Cần cập nhật hay sửa lỗi một ChatGPT Pet đã có. |
 
+## 8. Superpowers và Ponytail
+
+Bộ Superpowers trong `~/.agents/skills/superpowers/` được nạp dưới dạng skill cấp người dùng. Chọn tên trực tiếp như `$brainstorming` hoặc `$writing-plans`.
+
+| Skill | Mục đích sử dụng | Dùng khi |
+|---|---|---|
+| `using-superpowers` | Hướng dẫn chọn và áp dụng các skill Superpowers theo từng bước công việc. | Cần làm quen với bộ Superpowers hoặc chọn quy trình phù hợp. |
+| `brainstorming` | Làm rõ mục tiêu, yêu cầu và phương án thiết kế trước khi triển khai. | Bắt đầu một tính năng hoặc thay đổi hành vi cần chốt thiết kế. |
+| `writing-plans` | Viết kế hoạch triển khai nhiều bước từ yêu cầu hoặc đặc tả đã rõ. | Cần xác định các thay đổi và cách kiểm tra trước khi sửa mã. |
+| `executing-plans` | Thực thi kế hoạch đã viết với các mốc kiểm tra. | Triển khai theo kế hoạch có sẵn, thường trong một phiên riêng. |
+| `subagent-driven-development` | Triển khai các task độc lập bằng subagent, kèm review đặc tả và chất lượng mã. | Có kế hoạch chia được thành các task độc lập và phiên hỗ trợ subagent. |
+| `dispatching-parallel-agents` | Giao đồng thời các công việc có thể xử lý độc lập. | Có từ hai việc trở lên không dùng chung trạng thái và không phụ thuộc thứ tự. |
+| `test-driven-development` | Viết test trước phần triển khai, rồi chạy chu trình Red–Green–Refactor. | Phát triển tính năng hoặc sửa lỗi theo TDD. |
+| `systematic-debugging` | Thu thập bằng chứng, khoanh vùng và tìm nguyên nhân gốc trước khi sửa. | Gặp lỗi, test thất bại hoặc hành vi bất ngờ. |
+| `requesting-code-review` | Chuẩn bị yêu cầu review dựa trên phạm vi và yêu cầu đã thống nhất. | Hoàn thành hạng mục lớn hoặc chuẩn bị merge. |
+| `receiving-code-review` | Kiểm chứng nhận xét review và xác định thay đổi cần thực hiện. | Có phản hồi review cần xử lý hoặc làm rõ về kỹ thuật. |
+| `verification-before-completion` | Chạy lệnh kiểm tra và đọc kết quả trước khi kết luận công việc hoàn tất. | Chuẩn bị báo đã sửa lỗi, test đã qua hoặc sẵn sàng bàn giao. |
+| `using-git-worktrees` | Thiết lập hoặc xác nhận workspace Git biệt lập. | Cần làm tính năng hoặc chạy kế hoạch trong một worktree riêng. |
+| `finishing-a-development-branch` | Kiểm tra trạng thái nhánh và chọn cách tích hợp, mở PR hoặc dọn worktree. | Triển khai xong và các kiểm tra đã qua. |
+| `writing-skills` | Viết, chỉnh và kiểm chứng hướng dẫn của một agent skill. | Cần tạo hoặc sửa skill và kiểm tra cách agent áp dụng. |
+| `ponytail` | Giữ thay đổi mã trong phạm vi nhỏ nhất đủ giải quyết yêu cầu và báo cáo ngắn gọn. | Muốn sửa lỗi, refactor, review hoặc chọn dependency mà tránh thiết kế thừa. |
+
+## 9. Canva
+
+| Skill | Mục đích sử dụng | Dùng khi |
+|---|---|---|
+| `canva:canva-apply-brand` | Tạo thiết kế Canva theo nhận diện thương hiệu từ website, logo, tài liệu hoặc thiết kế có sẵn. | Cần một ấn phẩm nhất quán với nhận diện của tổ chức hoặc sản phẩm. |
+| `canva:canva-instagram-post` | Tạo post, story hoặc carousel Instagram có thể chỉnh sửa trong Canva. | Cần thiết kế một nội dung Instagram cụ thể. |
+| `canva:canva-social-media-campaign` | Tạo bộ thiết kế mạng xã hội đồng bộ từ brief, hình ảnh hoặc nội dung hiện có. | Cần nhiều ấn phẩm cùng chiến dịch với định dạng và nội dung phù hợp từng kênh. |
+| `canva:canva-thumbnail-maker` | Tạo thumbnail YouTube có thể chỉnh sửa từ video hoặc ảnh tĩnh. | Cần thumbnail hoặc phương án thiết kế cho một video. |
+
+## 10. ChatGPT Pages và Space
+
+| Skill | Mục đích sử dụng | Dùng khi |
+|---|---|---|
+| `pages:write-page` | Tạo hoặc chỉnh sửa tài liệu trong ChatGPT Pages. | Cần lưu báo cáo, kế hoạch hoặc ghi chú thành Page, hoặc sửa nội dung một Page. |
+| `pages:maintain-space` | Cập nhật nội dung Page hoặc Space hiện có theo thông tin mới. | Nội dung đã có và cần được duy trì hoặc cập nhật theo định kỳ đã yêu cầu. |
+| `pages:manage-schedules` | Xem, tạo, chỉnh hoặc gỡ lịch tự động liên quan đến Page. | Cần quản lý lịch cập nhật của một Page. |
+| `pages:organize-space` | Điều chỉnh cấu trúc và cách sắp xếp nội dung trong Space. | Cần tổ chức lại các Page hoặc nhóm nội dung trong Space. |
+| `pages:page-comments` | Xử lý hoặc trả lời thảo luận tại luồng bình luận gốc. | Được yêu cầu phản hồi một bình luận trên Page, slide hoặc bảng tính. |
+
+## 11. Video và trực quan tương tác
+
+Hai skill dưới đây có trong bộ nhớ đệm plugin. Dùng chúng khi tên xuất hiện trong danh sách skill của phiên.
+
+| Skill | Mục đích sử dụng | Dùng khi |
+|---|---|---|
+| `video-tool:video-understanding` | Phân tích nội dung hình ảnh và âm thanh trong video, xác định sự kiện và mốc thời gian. | Cần xem lại bản quay màn hình, tìm đoạn quan trọng hoặc chọn điểm cắt. |
+| `visualize:visualize` | Tạo biểu đồ, mô phỏng hoặc công cụ tương tác ngay trong cuộc trò chuyện. | Cần khám phá dữ liệu, so sánh lựa chọn hoặc minh họa cách một hệ thống hoạt động. |
+
 ## Chọn nhanh theo nhu cầu
 
 | Nhu cầu | Skill nên bắt đầu |
@@ -107,6 +164,13 @@ Hai skill này thường được dùng cùng nhau khi thay đổi database tron
 | Thiết kế figure khoa học | `figure-designer` |
 | Dựng lại sơ đồ thành Draw.io | `drawio-reconstruction` |
 | Tạo ảnh raster | `imagegen` |
+| Vẽ mới sơ đồ kiến trúc hoặc sơ đồ luồng | `drawio:drawio` |
+| Khảo sát yêu cầu và phương án thiết kế | `brainstorming` |
+| Khoanh vùng nguyên nhân lỗi | `systematic-debugging` |
+| Giữ bản sửa mã gọn và tập trung | `ponytail` |
+| Xác minh kết quả trước khi bàn giao | `verification-before-completion` |
+| Tạo bộ thiết kế cho chiến dịch mạng xã hội | `canva:canva-social-media-campaign` |
+| Soạn tài liệu trong ChatGPT Pages | `pages:write-page` |
 | Làm việc với Supabase | `supabase` |
 | Viết hoặc sửa SQL/PostgreSQL | `supabase-postgres-best-practices` |
 | Tạo website | `sites:sites` |
@@ -115,9 +179,8 @@ Hai skill này thường được dùng cùng nhau khi thay đổi database tron
 
 ## Ghi chú quản lý
 
-- Không cần gọi mọi skill trong một yêu cầu; chỉ dùng nhóm tối thiểu phù hợp với mục tiêu.
-- Các skill `speckit-*` là skill cục bộ của repository; các skill còn lại đến từ môi trường Codex hoặc plugin đang cài đặt.
-- Skill có namespace như `sites:*`, `work-pets:*` hoặc `plugin-management:*` đến từ plugin tương ứng.
-- Danh sách có thể thay đổi khi cài/gỡ skill hoặc plugin; nên cập nhật file này sau mỗi thay đổi lớn.
+- Chọn skill phù hợp với từng bước công việc.
+- Giữ namespace khi chọn skill của plugin, ví dụ `canva:*`, `pages:*` hoặc `sites:*`.
+- Danh sách của phiên hiện tại phản ánh các skill mà Codex đã nạp. Sau khi cài hoặc gỡ nhiều skill, đối chiếu danh sách đó khi cập nhật catalog.
 - Skill hướng dẫn quy trình, còn quyền truy cập dữ liệu và hành động thực tế phụ thuộc vào tool/plugin đang được kết nối.
 
